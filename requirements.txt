@@ -1,0 +1,6 @@
+scapy
+pyyaml
+streamlit
+plotly
+pandas
+pytest
