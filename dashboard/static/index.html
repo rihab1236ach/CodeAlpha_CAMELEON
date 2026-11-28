@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAMELEON</title>
+<link rel="icon" href="/static/logo.svg">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<aside>
+  <div class="brand"><img class="logo" src="/static/logo.svg" alt="CAMELEON"><div><b>CAMELEON</b><br><small>Network Traffic Analyzer &amp; IDS</small></div></div>
+  <div class="lbl">Workspace</div>
+  <nav>
+    <button data-k="dash" class="on">Dashboard</button>
+    <button data-k="explorer">Packet Explorer</button>
+    <button data-k="flows">Flows &amp; Connections</button>
+    <button data-k="alerts">Alerts</button>
+    <button data-k="stats">Statistics</button>
+    <button data-k="reports">Reports</button>
+    <button data-k="settings">Settings</button>
+  </nav>
+  <div class="lbl">Quick actions</div>
+  <button class="qa start" id="capbtn">Start capture</button>
+  <button class="qa" id="loadbtn">Load PCAP</button>
+  <a class="qa" href="/api/export.csv">Export CSV</a>
+</aside>
+<main>
+  <header>
+    <div><h1 id="t">Dashboard</h1><p id="st">Real-time network traffic overview</p></div>
+    <div class="pill" id="pill"></div>
+  </header>
+
+  <section id="dash">
+    <div id="empty" class="card empty">No capture loaded yet.<br><br><button class="btn" onclick="dlg.showModal()">Load a PCAP</button></div>
+    <div id="content" class="hide">
+      <div class="g4" id="kpis"></div>
+      <div class="g2">
+        <div class="card"><h3>Protocol distribution</h3><div class="sub">Traffic composition by protocol</div><div id="c-proto"></div></div>
+        <div class="card"><h3>Traffic over time</h3><div class="sub">Bytes per interval</div><div id="c-time"></div></div>
+      </div>
+      <div class="g2">
+        <div class="card"><h3>TCP flags breakdown</h3><div class="sub">Packets carrying each flag</div><div id="c-flags"></div></div>
+        <div class="card"><h3>Top talkers</h3><div class="sub">Most active endpoints by volume</div><div id="c-talk"></div></div>
+      </div>
+      <div class="card" style="margin-bottom:16px"><h3>Payload entropy analysis</h3>
+        <div class="sub">Purple: looks encrypted. Green: readable. Grey: too short to judge. A heuristic, not proof.</div><div id="c-ent"></div></div>
+      <div class="card"><h3>Latest packets</h3><div class="sub">Most recent captured packets</div>
+        <div style="overflow-x:auto"><table id="stream"></table></div></div>
+    </div>
+  </section>
+
+  <section id="explorer" class="card hide">
+    <h3>Packet explorer</h3><div class="sub">Search and inspect all packet data</div>
+    <div class="tools"><input type="search" id="q" placeholder="Search IP, protocol, port or payload..."></div>
+    <div class="tabs" id="xtabs"></div>
+    <div style="overflow-x:auto"><table id="xt"></table></div>
+    <div class="tools" style="margin:12px 0 0;align-items:center">
+      <button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button><span id="pg" class="sub"></span>
+    </div>
+  </section>
+
+  <section id="soon" class="card empty hide">This page needs data the project does not produce yet.<br>It is planned for a later stage.</section>
+</main>
+
+<dialog id="dlg">
+  <h3>Load a PCAP capture</h3><p class="sub">Upload a .pcap or .pcapng file, or give a path on this machine.</p>
+  <input type="file" id="file" accept=".pcap,.pcapng"><br><br>
+  <input type="text" id="path" placeholder="/tmp/demo.pcap" style="width:100%">
+  <p id="err" style="color:#c0392b;margin:10px 0"></p>
+  <div class="tools"><button class="btn" id="go">Load</button><button class="btn" style="background:#aaa" onclick="dlg.close()">Cancel</button></div>
+</dialog>
+<dialog id="dlgcap">
+  <h3>Start a live capture</h3>
+  <p class="sub">Packets are captured from the selected interface, like Wireshark.</p>
+  <label class="sub">Network interface</label>
+  <select id="iface"></select>
+  <label class="sub" style="display:block;margin-top:12px">Capture filter (optional, BPF syntax)</label>
+  <input type="text" id="bpf" placeholder="e.g. tcp port 80" style="width:100%">
+  <p id="caperr" style="color:#c0392b;margin:10px 0"></p>
+  <div class="tools"><button class="btn" id="capgo">Start</button>
+    <button class="btn" style="background:#aaa" onclick="dlgcap.close()">Cancel</button></div>
+</dialog>
+<div id="shade"></div>
+<div id="inspect"></div>
+<script src="/static/app.js"></script>
+<script src="/static/pages.js"></script>
+<script src="/static/pages.js"></script>
+</body>
+</html>

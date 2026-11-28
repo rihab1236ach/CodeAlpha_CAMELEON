@@ -7,6 +7,7 @@ its fields as None instead of raising an error.
 """
 from scapy.all import ARP, Ether, IP, IPv6
 
+from cameleon.dissect.protocols import identify
 from cameleon.dissect.transport import fill_transport
 from cameleon.models import Packet
 
@@ -59,4 +60,6 @@ def dissect(pkt, packet_id: int, interface: str | None = None) -> Packet:
 
     # --- Layer 4 + payload: TCP, UDP, ICMP, application label ------------
     fill_transport(pkt, p)
+    # Wireshark-style label: the deepest protocol we can recognize.
+    p.application_protocol = identify(pkt, p)
     return p

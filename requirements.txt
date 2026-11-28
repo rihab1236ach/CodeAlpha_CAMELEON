@@ -4,3 +4,6 @@ streamlit
 plotly
 pandas
 pytest
+starlette
+uvicorn
+python-multipart
