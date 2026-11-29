@@ -2,7 +2,7 @@
 
 A network traffic analyzer written in Python. It captures packets from a network interface or a PCAP file, breaks each packet into its layers, groups packets into connections and points out behaviour that looks suspicious. Results appear in the terminal and in a web dashboard.
 
-Built for **CodeAlpha Cybersecurity Internship, Task 1: Basic Network Sniffer**. A full written report is in [`docs/CAMELEON_Report.docx`](docs/CAMELEON_Report.docx).
+Built for **CodeAlpha Cybersecurity Internship, Task 1: Basic Network Sniffer**. A full written report is in [`docs/Task1_Report.pdf`](docs/Task1_Report.pdf).
 
 ## What it does
 
